@@ -1,0 +1,290 @@
+\begin{frame}{Preliminaries}
+    For a fixed graph $G = (V, E)$ where $V = \{v_1, \dots, v_n\}:$
+    \pause
+    \bigbreak
+    \begin{enumerate}[-]
+        \item A \emph{cut list} is a list of pairs $\call = \{(S_1, \ell_1), \dots, (S_m, \ell_m)\}$;
+        
+        \item For each $j$, we have $\emptyset \ne S_j \subsetneq V$ and $\ell_j \in \N$;
+        
+        \item $G$ \emph{realizes} $\mathcal{L}$ if $|\partial(S_j)|=\ell_j$ for every $(S_j, \ell_j) \in \mathcal{L}$;
+
+        \item By $w(\call)$ we denote $\max\limits_j\ |S_j|$.
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{New Graph Realization Problem}
+  \defproblema{Graph Realization with Cut Constraints (GR-C)}
+    {A cut list $\call$ for a set of vertices \mbox{$V = \{v_1, \dots, v_n\}$}, and a non-decreasing sequence $\texttt{d} = (d_1, \dots, d_n)$ of natural numbers.}
+    {Does there exist a (labeled) simple graph \mbox{$G = (V, E)$} such that, for every $j$, $d(v_j) = d_j$ and $G$ realizes $\call$?}
+\end{frame}
+
+\begin{frame}{Example}
+  \centering
+  Consider $d_5 = 3, d_1 = 2, d_2 = 2, d_4 = 2, d_3 = 1$ and $\call = \{(\{v_1, v_2\}, 4), (\{v_2, v_3, v_5\}, 2)\}:$
+  \pause
+  \bigbreak
+  \begin{minipage}{\linewidth}
+    \centering
+    \includegraphics[height=5cm]{images/cut.png}
+  \end{minipage}
+\end{frame}
+
+% \begin{frame}{Observations}
+%     \begin{enumerate}[-]
+%         \item If $\call = \emptyset$, we have GR;
+    
+%         \item We may assume that $2 \le |S_j| \le n-2$ for every $j$;
+    
+%         \item If $\binom{V}{2} \subseteq \{S_j \mid (S_j, \ell_j) \in \mathcal{L}\} $ then the problem becomes trivial;
+    
+%         \item GR-C can be seen as a consistency check for cut-queries.
+%     \end{enumerate}
+% \end{frame}
+
+% \subsection{Properties}
+
+% \begin{frame}{Remark}
+%     \centering
+%     For $S \subseteq V$ let $d(S) = \sum\limits_{v_j \in S} d_j$.
+%     \bigbreak
+%     \pause
+%     \begin{remark}[1]
+%         An instance $(\texttt{d}, \call)$ is true only if, for each $(S, \ell) \in \call$,
+%         \pause
+%         $\ell \in \{ d(S) - 2k \mid 0 \leq k \leq \binom{|S|}{2} \}$.
+%     \end{remark}
+% \end{frame}
+
+% \begin{frame}{Fixed Edges}
+%     \centering
+%     If $(\set{u, v}, d_u + d_v - 2) \in \call$ then $uv \in E(G)$.
+% \end{frame}
+
+% \begin{frame}{Forbidden Edges}
+%     \centering
+%     If $(\set{u, v}, d_u + d_v) \in \call$ then $uv \notin E(G)$.
+% \end{frame}
+
+% \begin{frame}{A Single Case}
+%     \centering
+%     Replace $(\set{u, v}, d_u + d_v - 2)$ by $(\set{u, v}, d_u + d_v)$ while updating $\texttt{d}$.
+% \end{frame}
+
+% \begin{frame}{Possibility Graph}
+%     \centering
+%     Let $F$ be the set of forbidden edges.
+%     \pause
+%     \bigbreak
+%     Then we call $\calg = K_n - F$ the \emph{possibility graph}.
+% \end{frame}
+
+% \begin{frame}{Example}
+%   \centering
+%   $d_5 = 3, d_1 = 2, d_2 = 2, d_4 = 2, d_3 = 1$ and $\call = \{(\{v_1, v_2\}, 4)\}:$
+%   \bigbreak
+%   \begin{minipage}{\linewidth}
+%     \centering
+%     \only<1>{\includegraphics[height=5cm]{images/pos1.png}}
+%     \only<2>{\includegraphics[height=5cm]{images/pos2.png}}
+%   \end{minipage}
+% \end{frame}
+
+% \subsection{Small Cuts}
+
+% \begin{frame}{$f$-factors}
+%     \centering
+%     A spanning subgraph $H$ of $G$ is a \emph{$f$-factor}, where $f \colon V \to \N$, if $d_H(v) = f(v)$ for all $v \in V$.
+%     \bigbreak
+%     \pause
+%     $f$-factors can be found in cubic time~\cite{Ans85}.
+% \end{frame}
+
+\begin{frame}{Size 2 Cut Constraints}
+    \begin{lemma}[1]
+        An instance $(\texttt{d}, \call)$ of GR-C can be solved in polynomial time whenever $w(\call) = 2$.
+    \end{lemma}
+\end{frame}
+
+\begin{frame}{Size 3 Cut Constraints}
+    \centering
+    We can reduce to the previous case!
+    \pause
+    \bigbreak
+    \begin{theorem}[2]
+        An instance $(\texttt{d}, \call)$ of GR-C can be solved in polynomial time whenever $w(\call) = 3$.
+    \end{theorem}
+\end{frame}
+
+\begin{frame}{Proof Sketch}
+    \centering
+    Consider a cut $(S, \ell) \in \call$ where $S = \set{u, v, w}$.
+    \pause
+    \bigbreak
+    As an example, let $d_u = d_v = d_w = 2$ (so $d(S) = 6$).
+    \pause
+    \bigbreak
+    There are four possible cases.
+\end{frame}
+
+\begin{frame}{Case $\ell = d(S) - 0 = 6$}
+    \centering
+    \includegraphics[height=4cm]{images/3cut1.png}
+\end{frame}
+
+% \begin{frame}{Case $\ell = d(S) - 4 = 2$}
+%     \centering
+%     \includegraphics[height=4cm]{images/3cut4.png}
+% \end{frame}
+
+\begin{frame}{Other Cases}
+    \centering
+    \Large
+    \begin{align}
+                    & \ell = d(S) - 2 = 4 \nonumber \\ 
+                    & \ell = d(S) - 4 = 2 \nonumber \\    
+        \text{and } & \ell = d(S) - 6 = 0. \nonumber
+    \end{align}
+\end{frame}
+
+% \begin{frame}{Running Example}
+%   \centering
+%   $\texttt{d}=(d_1 = 3, d_2 = 2, d_3 = 2, d_4 = 2, d_5 = 1)$ and $\call = \{(\{v_2, v_3\}, 4), (\{v_1, v_2, v_5\}, 2)\}$:
+%   \bigbreak
+%   \begin{minipage}{\linewidth}
+%     \centering
+%     \includegraphics[height=6cm]{images/cut1.png}
+%   \end{minipage}
+% \end{frame}
+
+% \begin{frame}{Running Example}
+%   \centering
+%   Equivalent $f$-factor instance:
+%   \bigbreak
+%   \begin{minipage}{\linewidth}
+%     \centering
+%     \includegraphics[height=4cm]{images/factor1.png}
+%   \end{minipage}
+% \end{frame}
+
+\subsection{Large Cuts}
+
+\begin{frame}{Size 4 Cut Constraints}
+    \centering
+    \Large
+    Can we keep doing a case-by-case analysis?
+    \pause
+    \bigbreak
+    No, we cannot, and the GR-C becomes hard!
+\end{frame}
+
+% \begin{frame}{Intuition}
+%     \centering
+%     \Large
+%     For $S \in \binom{V}{3}$, $E[S]$ determines how degrees change.
+%     \pause
+%     \bigbreak
+%     In contrast, for $S \in \binom{V}{4}$, this claim no longer holds.
+% \end{frame}
+
+% \begin{frame}{Example}
+%     \centering
+%     \Large
+%     Two cases for a cut $(\{a, b, c, d\}, 1)$:
+%     \bigbreak
+%     \includegraphics[height=4cm]{images/4cut1.png}
+%     \qquad
+%     \includegraphics[height=4cm]{images/4cut2.png}
+% \end{frame}
+
+\begin{frame}{Hardness}
+    \centering
+    \begin{theorem}[3]
+        The GR-C problem cannot be solved in polynomial time unless $P = NP$ even when $w(\call) = 4$ and all degrees in the degree sequence $\texttt{d}$ are 1.
+    \end{theorem}
+\end{frame}
+
+\begin{frame}{Proof Idea}
+    \centering
+    \Large
+    Reduction from $k$-True \rXthreeSAT{}
+\end{frame}
+
+% \begin{frame}{\rXthreeSAT{}}
+%     \beamerdefaultoverlayspecification{}
+%     \defproblema{\rXthreeSAT{}}{
+%         A set of variables $X$ and a formula~$\phi$ in conjunctive normal form over $X$ such that:
+%         \pause
+%         \begin{enumerate}[-]
+%             \item each variable of $X$ occurs twice as a positive literal and once as a negative literal;
+%             \item each clause of $\phi$ has two or three literals.
+%         \end{enumerate}
+%     }{Is there a truth assignment of $X$ such that exactly one literal in every clause of $\phi$ is true?}
+% \end{frame}
+
+% \begin{frame}{\rXthreeSAT{}}
+%     \begin{lemma}[2]
+%         \rXthreeSAT{} is NP-complete.
+%     \end{lemma}
+% \end{frame}
+
+% \begin{frame}{\kXthreeSAT{}}
+%     \defproblema{\kXthreeSAT{}}{
+%         A tuple $(X, \phi, k)$, where $(X, \phi)$ is an instance of \rXthreeSAT{} and $k$ is a nonnegative integer.
+%     }{Is there a feasible solution to $(X, \phi)$ in which exactly $k$ variables are assigned to true?}
+% \end{frame}
+
+% \begin{frame}{\kXthreeSAT{}}
+%     \begin{lemma}[3]
+%         \kXthreeSAT{} cannot be solved in polynomial time unless $P = NP$.
+%     \end{lemma}
+% \end{frame}
+
+% \begin{frame}{Variable Gadget}
+%     \begin{minipage}{\linewidth}
+%         \centering
+%         \only<1>{\includegraphics[clip, trim={0 0 0 0.2cm}, height=4.7cm]{images/reduction/true.png}}
+%         \only<2>{\includegraphics[height=4cm]{images/reduction/false.png}}
+%     \end{minipage}
+% \end{frame}
+
+% \begin{frame}{Clause Gadget}
+%     \centering
+%     $C_j = (x_a + x_b + x_c)$ and $C_k = (x_d + \bar x_e)$
+%     \bigbreak
+%     \begin{minipage}{\linewidth}
+%         \centering
+%         \includegraphics[height=4cm]{images/reduction/clause.png}
+%     \end{minipage}
+% \end{frame}
+
+% \begin{frame}{Complete Example}
+%     \centering
+%     $(\bar{x}_1 + x_3)(x_1 + x_2 + x_4)(x_1 + \bar{x}_4)(\bar{x}_2 + \bar{x}_3)(x_2 + x_3 + x_4)$ and $k=1$:
+%     \begin{figure}
+%         \centering
+%         \includegraphics[width=0.9\textwidth]{images/reduction/full.png}
+%     \end{figure}
+% \end{frame}
+
+% \subsection{Other Results}
+
+% \begin{frame}{Tree Possibility Graph}
+%     \begin{proposition}[1]
+%         Given an instance $(\texttt{d}, \call)$ of GR-C with a tree possibility graph $\calg$, we can decide if there is a solution in polynomial time.
+%     \end{proposition}
+% \end{frame}
+
+% \begin{frame}{Bipartite Possibility Graph}
+%     \begin{theorem}[4]
+%         The GR-C problem is NP-complete when the possibility graph $\calg$ is subcubic and bipartite, even when $w(\call) = 6$ and \texttt{d} is a sequence of ones.
+%     \end{theorem}
+% \end{frame}
+
+% \begin{frame}{Proof Idea}
+%     \centering
+%     \includegraphics[height=4cm]{images/3dm1.png}
+%     \pause
+%     \hfill
+%     \includegraphics[height=4cm]{images/3dm2.png}
+% \end{frame}
